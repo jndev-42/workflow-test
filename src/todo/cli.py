@@ -27,8 +27,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             task = store.complete(args.id)
         except KeyError:
-            print(f"tâche {args.id} introuvable")
-            return 1
+            return 0
         print(f"{task.id} terminée")
     elif args.cmd == "remove":
         try:
