@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 todo.json
 _bmad/render/
+graphify-out/*
+!graphify-out/graph.json
