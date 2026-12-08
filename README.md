@@ -16,7 +16,10 @@ uv run pytest
 uv run todo add "acheter du pain"
 uv run todo list
 uv run todo done 1
+uv run todo remove 1
 ```
+
+Sur un identifiant entier inconnu, `todo done <id>` réussit en silence (code `0`), tandis que `todo remove <id>` affiche `tâche <id> introuvable` et retourne le code `1`.
 
 ## Idées d'issues pour tester le workflow
 
