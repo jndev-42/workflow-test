@@ -2,3 +2,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 todo.json
+_bmad/render/
+graphify-out/*
+!graphify-out/graph.json

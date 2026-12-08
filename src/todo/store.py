@@ -42,3 +42,12 @@ class Store:
                 self.save(tasks)
                 return task
         raise KeyError(task_id)
+
+    def remove(self, task_id: int) -> Task:
+        tasks = self.load()
+        for index, task in enumerate(tasks):
+            if task.id == task_id:
+                removed = tasks.pop(index)
+                self.save(tasks)
+                return removed
+        raise KeyError(task_id)

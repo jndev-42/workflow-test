@@ -1,0 +1,23 @@
+# Graphe du code seul (C8) : pas de doc, de PDF, d'image ni de vidéo, pas d'outillage BMAD.
+*.md
+*.txt
+*.rst
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.webp
+*.mp4
+*.mov
+*.webm
+*.toml
+*.lock
+*.cfg
+*.ini
+_bmad/
+_bmad-output/
+.agents/
+.claude/
+graphify-out/

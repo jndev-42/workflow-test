@@ -1,0 +1,6 @@
+[core]
+project_name = "workflow-test"
+output_folder = "{project-root}/_bmad-output"
+
+[modules.method]
+repo_topology = "single"
