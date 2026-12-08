@@ -19,10 +19,9 @@ uv run todo done 1
 uv run todo remove 1
 ```
 
-Sur un identifiant entier inconnu, `todo done <id>` réussit en silence (code `0`), tandis que `todo remove <id>` affiche `tâche <id> introuvable` et retourne le code `1`.
+Sur un identifiant entier inconnu, `todo done <id>` réussit en silence (code `0`) sans créer ni modifier le fichier de tâches, tandis que `todo remove <id>` affiche `tâche <id> introuvable` et retourne le code `1`.
 
 ## Idées d'issues pour tester le workflow
 
-- `todo remove <id>` supprime une tâche.
 - `todo list --pending` n'affiche que les tâches non terminées.
 - `todo edit <id> <titre>` renomme une tâche.
