@@ -14,6 +14,7 @@ uv run pytest
 
 ```bash
 uv run todo add "acheter du pain"
+uv run todo edit 1 "acheter du lait"
 uv run todo list
 uv run todo done 1
 ```
@@ -22,4 +23,3 @@ uv run todo done 1
 
 - `todo remove <id>` supprime une tâche.
 - `todo list --pending` n'affiche que les tâches non terminées.
-- `todo edit <id> <titre>` renomme une tâche.

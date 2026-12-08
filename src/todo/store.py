@@ -51,3 +51,16 @@ class Store:
                 self.save(tasks)
                 return removed
         raise KeyError(task_id)
+
+    def edit(self, task_id: int, title: str) -> Task:
+        """Renomme la tâche `task_id` en place sans écrire si le titre est vide ou l'ID inconnu."""
+        title = title.strip()
+        if not title:
+            raise ValueError("le titre est vide")
+        tasks = self.load()
+        for task in tasks:
+            if task.id == task_id:
+                task.title = title
+                self.save(tasks)
+                return task
+        raise KeyError(task_id)

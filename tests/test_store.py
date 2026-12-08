@@ -79,3 +79,77 @@ def test_remove_unknown_raises(tmp_path):
     assert len(remaining) == 1
     assert remaining[0].id == 1
     assert remaining[0].title == "acheter du pain"
+
+
+def test_edit_renames_existing_task(tmp_path):
+    store = Store(tmp_path / "t.json")
+    store.add("acheter du pain")
+    store.add("appeler le médecin")
+    store.complete(2)
+
+    updated = store.edit(1, "acheter du lait")
+    assert updated.id == 1
+    assert updated.title == "acheter du lait"
+    assert updated.done is False
+
+    tasks = store.load()
+    assert [(t.id, t.title, t.done) for t in tasks] == [
+        (1, "acheter du lait", False),
+        (2, "appeler le médecin", True),
+    ]
+
+
+def test_edit_preserves_done_state(tmp_path):
+    store = Store(tmp_path / "t.json")
+    store.add("acheter du pain")
+    store.add("appeler le médecin")
+    store.complete(2)
+
+    updated = store.edit(2, "appeler le dentiste")
+    assert updated.id == 2
+    assert updated.title == "appeler le dentiste"
+    assert updated.done is True
+    assert store.load()[1].done is True
+    assert store.load()[1].title == "appeler le dentiste"
+
+
+def test_edit_strips_title(tmp_path):
+    store = Store(tmp_path / "t.json")
+    store.add("acheter du pain")
+
+    updated = store.edit(1, "  acheter du beurre  ")
+    assert updated.title == "acheter du beurre"
+    assert store.load()[0].title == "acheter du beurre"
+
+
+def test_edit_rejects_empty_title(tmp_path):
+    path = tmp_path / "t.json"
+    store = Store(path)
+
+    with pytest.raises(ValueError, match="le titre est vide"):
+        store.edit(1, "   ")
+    assert not path.exists()
+
+    store.add("acheter du pain")
+    before = path.read_text()
+    for empty in ("", "   "):
+        with pytest.raises(ValueError, match="le titre est vide"):
+            store.edit(1, empty)
+    assert path.read_text() == before
+
+
+def test_edit_unknown_raises(tmp_path):
+    path = tmp_path / "t.json"
+    store = Store(path)
+
+    with pytest.raises(KeyError) as exc_info:
+        store.edit(1, "nouveau titre")
+    assert exc_info.value.args == (1,)
+    assert not path.exists()
+
+    store.add("acheter du pain")
+    before = path.read_text()
+    with pytest.raises(KeyError) as exc_info:
+        store.edit(99, "nouveau titre")
+    assert exc_info.value.args == (99,)
+    assert path.read_text() == before
